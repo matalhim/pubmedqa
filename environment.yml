@@ -1,0 +1,13 @@
+name: pubmedqa-rag
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pytorch::pytorch>=2.3
+  - pytorch::pytorch-cuda=12.1
+  - pytorch::torchvision
+  - pip:
+      - -e .[notebook]
