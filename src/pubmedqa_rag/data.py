@@ -2,9 +2,11 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 
 import pandas as pd
-from datasets import Dataset, DatasetDict, load_dataset
+from datasets import ClassLabel, Dataset, DatasetDict, load_dataset
 
-from .config import LABEL2ID, DataConfig
+from .config import ID2LABEL, LABEL2ID, DataConfig
+
+_LABEL_FEATURE = ClassLabel(names=[ID2LABEL[i] for i in sorted(ID2LABEL)])
 
 
 @dataclass(frozen=True, slots=True)
@@ -42,11 +44,12 @@ def _normalize_row(row: dict) -> dict:
 
 
 def _flatten(ds: Dataset) -> Dataset:
-    return ds.map(
+    flat = ds.map(
         _normalize_row,
         remove_columns=[c for c in ds.column_names if c not in {"pubid"}],
         desc="normalising PubMedQA rows",
     )
+    return flat.cast_column("label", _LABEL_FEATURE)
 
 
 def load_labeled(cfg: DataConfig) -> Dataset:
