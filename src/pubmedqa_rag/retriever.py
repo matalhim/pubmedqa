@@ -56,7 +56,7 @@ class ChromaRetriever:
         bar = tqdm(range(0, n, step), disable=not show_progress, desc="indexing")
         for start in bar:
             end = min(start + step, n)
-            chunk_ids = list(doc_ids[start:end])
+            chunk_ids = [str(i) for i in doc_ids[start:end]]
             chunk_text = list(texts[start:end])
             chunk_meta = list(metadatas[start:end]) if metadatas is not None else None
             embeddings = self._embed(chunk_text)

@@ -11,28 +11,34 @@ requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Phystech NLP Course" }]
 dependencies = [
-    "torch>=2.3",
-    "transformers>=4.44",
     "datasets>=2.20",
-    "accelerate>=0.33",
-    "bitsandbytes>=0.43",
-    "sentence-transformers>=3.0",
-    "chromadb>=0.5.5",
-    "scikit-learn>=1.5",
     "pandas>=2.2",
     "numpy>=1.26",
-    "evaluate>=0.4",
-    "rouge-score>=0.1.2",
-    "bert-score>=0.3.13",
-    "matplotlib>=3.9",
-    "seaborn>=0.13",
-    "tqdm>=4.66",
     "pyarrow>=17.0",
+    "tqdm>=4.66",
     "huggingface-hub>=0.24",
 ]
 
 [project.optional-dependencies]
+prep = [
+    "matplotlib>=3.9",
+    "seaborn>=0.13",
+    "tokenizers>=0.20",
+]
+gpu = [
+    "torch>=2.3",
+    "transformers>=4.46",
+    "accelerate>=1.0",
+    "bitsandbytes>=0.44",
+    "sentence-transformers>=3.0",
+    "chromadb>=0.5.20",
+    "scikit-learn>=1.5",
+    "evaluate>=0.4",
+    "rouge-score>=0.1.2",
+    "bert-score>=0.3.13",
+]
 notebook = ["jupyter>=1.0", "ipykernel>=6.29", "ipywidgets>=8.1", "notebook>=7.2"]
+all = ["pubmedqa-rag[prep,gpu,notebook]"]
 dev = ["ruff>=0.6", "mypy>=1.11"]
 
 [tool.setuptools.packages.find]

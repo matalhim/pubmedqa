@@ -92,7 +92,7 @@ def train(
         args=args,
         train_dataset=train_tok,
         eval_dataset=eval_tok,
-        tokenizer=tokenizer,
+        processing_class=tokenizer,
         data_collator=DataCollatorWithPadding(tokenizer),
         compute_metrics=trainer_compute_metrics,
     )

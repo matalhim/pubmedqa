@@ -13,6 +13,7 @@ from .config import (
     GeneratorConfig,
     RetrieverConfig,
 )
+from .data import load_all, load_split
 
 __all__ = [
     "ID2LABEL",
@@ -21,5 +22,7 @@ __all__ = [
     "DataConfig",
     "GeneratorConfig",
     "RetrieverConfig",
+    "load_all",
+    "load_split",
     "__version__",
 ]

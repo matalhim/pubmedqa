@@ -12,11 +12,33 @@ from transformers import (
 
 from .config import GeneratorConfig
 
-CLASSIFY_TEMPLATE = (
-    "You are a biomedical research assistant. Read the abstract excerpts below and "
-    "answer the research question with exactly one word: yes, no, or maybe.\n\n"
-    "Context:\n{context}\n\nQuestion: {question}\n\nAnswer:"
-)
+CLASSIFY_TEMPLATE = """You are a biomedical research assistant. Read the context and answer with a single word: yes, no, or maybe.
+
+Use "yes" if the context clearly supports the affirmative answer.
+Use "no" if the context clearly supports the negative answer.
+Use "maybe" if the evidence is mixed, inconclusive, or insufficient to decide.
+
+---
+Context: A randomized trial of 200 patients showed that drug X reduced symptoms by 40% vs placebo (p<0.001), with no serious adverse events.
+Question: Is drug X effective for the condition?
+Answer: yes
+
+---
+Context: A study of 150 patients found no significant difference in outcomes between treatments A and B (HR 1.02, 95% CI 0.87-1.20).
+Question: Does treatment A improve outcomes compared to B?
+Answer: no
+
+---
+Context: Conflicting evidence: one study showed a 30% reduction in mortality, but another smaller study found no effect, with limited power in both.
+Question: Does intervention X reduce mortality?
+Answer: maybe
+
+---
+Context: {context}
+
+Question: {question}
+
+Answer:"""
 
 LONG_ANSWER_TEMPLATE = (
     "You are a biomedical research assistant. Read the abstract excerpts below and "
@@ -66,7 +88,7 @@ class BiomedGenerator:
             model_name,
             quantization_config=quantization_config,
             device_map="auto",
-            torch_dtype=torch.bfloat16 if torch.cuda.is_available() else torch.float32,
+            dtype=torch.bfloat16 if torch.cuda.is_available() else torch.float32,
         )
         self.model.eval()
 
